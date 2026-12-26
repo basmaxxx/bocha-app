@@ -1,0 +1,65 @@
+.elegir,
+.elegir section {
+  display: grid;
+  gap: 12px;
+}
+
+.elegir section {
+  margin-top: 12px;
+}
+
+.elegir h2 {
+  font-size: var(--t-tarjeta);
+}
+
+.elegir p {
+  color: var(--suave);
+}
+
+.elegir p:empty {
+  display: none;
+}
+
+.elegir p a {
+  color: var(--crema);
+}
+
+.elegir ul {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--r-l);
+  background: var(--sup-1);
+  box-shadow: var(--sombra-1);
+  list-style: none;
+}
+
+.elegir li + li {
+  border-top: 1px solid var(--linea);
+}
+
+.elegir li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  color: var(--suave);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.elegir li a:active {
+  background: var(--sup-2);
+}
+
+.elegir li a > span {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.elegir li strong {
+  color: var(--oro);
+  font: 800 20px/1.15 var(--fuente-pintada), Georgia, serif;
+  overflow-wrap: anywhere;
+}

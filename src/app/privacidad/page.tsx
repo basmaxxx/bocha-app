@@ -27,6 +27,7 @@ export default function Privacidad() {
       <h2>Otros servicios</h2>
       <ul>
         <li>Google, para iniciar sesión.</li>
+        <li>Google Maps, para mostrar la foto de un local cuando nadie de Bocha subió una. La pide nuestro servidor: Google no recibe tu dirección IP ni tu cuenta. Si tocás un link a Google Maps, ahí sí entrás a su sitio.</li>
         <li>Supabase, donde están la base de datos y las fotos.</li>
         <li>OpenFreeMap, que dibuja el fondo del mapa. Tu navegador se conecta directo, así que ese servicio recibe tu dirección IP y la zona que mirás.</li>
       </ul>

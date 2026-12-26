@@ -4,7 +4,8 @@ import estilos from "./sabores.module.css";
 export function Muestra({ color }: { color: string }) {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className={estilos.muestra}>
-      <circle cx="8" cy="8" r="8" fill={color} />
+      {/* El borde claro separa al chocolate amargo del fondo oscuro. */}
+      <circle cx="8" cy="8" r="7.25" fill={color} stroke="#F7E9D2" strokeOpacity=".55" strokeWidth="1.5" />
     </svg>
   );
 }

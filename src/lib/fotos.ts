@@ -29,6 +29,10 @@ export async function subirFoto(archivo: File, yo: string, lado: number) {
   return { ruta };
 }
 
+/** Cuadrada y liviana. Alcanza para mostrarla nítida a 90 px en un celular. */
+export const achicarFoto = async (foto: Blob) =>
+  sharp(await foto.arrayBuffer()).resize(270, 270, { fit: "cover" }).webp({ quality: 72 }).toBuffer();
+
 export async function borrarFoto(ruta: string | null | undefined) {
   if (!ruta) return;
   const supabase = await crearCliente();

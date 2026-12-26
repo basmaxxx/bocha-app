@@ -1,0 +1,57 @@
+.segmentado {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--esmalte);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.55), 0 0 0 1px var(--linea);
+}
+
+/* La pastilla: un tubo encendido que se desliza de una opción a la otra. */
+.segmentado::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border: 1.5px solid var(--tubo);
+  border-radius: 12px;
+  background: #3a100e;
+  box-shadow: var(--brillo);
+  transition: translate var(--t-resorte) var(--resorte);
+}
+
+.segmentado[data-lugar="1"]::before {
+  translate: 100% 0;
+}
+
+.segmentado a {
+  position: relative;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--suave);
+  font: 20px/1 var(--fuente-neon), sans-serif;
+  text-decoration: none;
+  transition: color var(--t-medio), scale var(--t-resorte) var(--resorte-vivo);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.segmentado a:active {
+  scale: 0.95;
+}
+
+.segmentado a[aria-current] {
+  color: #ffe3c2;
+}
+
+/* Lo que está debajo se atenúa mientras llega lo nuevo. */
+.segmentado ~ * {
+  transition: opacity var(--t-medio);
+}
+
+.segmentado[data-cambiando] ~ * {
+  opacity: 0.45;
+}

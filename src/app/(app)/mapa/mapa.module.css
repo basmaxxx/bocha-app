@@ -1,0 +1,275 @@
+.principal {
+  position: relative;
+  height: calc(100dvh - var(--alto-barra));
+  overflow: hidden;
+}
+
+.marco {
+  position: absolute;
+  inset: 0;
+  background: #21100f;
+  overflow: hidden;
+}
+
+/* Dos clases: maplibre-gl.css también define "position" para este elemento. */
+.marco .mapa {
+  position: absolute;
+  inset: 0;
+}
+
+/* Los controles y los créditos del mapa, debajo del buscador. */
+.marco :global(.maplibregl-ctrl-top-left),
+.marco :global(.maplibregl-ctrl-top-right) {
+  top: calc(max(12px, env(safe-area-inset-top)) + 54px);
+}
+
+.marco :global(.maplibregl-ctrl-top-left .maplibregl-ctrl-attrib) {
+  max-width: calc(100vw - 80px);
+}
+
+.sinMapa {
+  position: absolute;
+  inset: 0 0 45%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.busqueda {
+  position: absolute;
+  z-index: 3;
+  inset: max(12px, env(safe-area-inset-top)) 12px auto;
+  display: flex;
+  gap: 8px;
+}
+
+.busqueda input {
+  flex: 1;
+  min-height: 48px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+}
+
+.busqueda button {
+  flex: none;
+  min-width: 116px;
+}
+
+/* ───────────── La hoja ───────────── */
+
+/* Ocupa todo y se desplaza; su parte vacía deja pasar los toques al mapa. */
+.hoja {
+  position: absolute;
+  z-index: 2;
+  inset: calc(max(12px, env(safe-area-inset-top)) + 60px) 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  pointer-events: none;
+  container-type: size;
+}
+
+.hueco {
+  position: relative;
+  height: calc(100cqh - 118px); /* ASOMADA, en mapa-y-lista.tsx */
+}
+
+/* Dos marcas invisibles: el tope de abajo y el del medio. El tercero es el panel. */
+.hueco i {
+  position: absolute;
+  top: 0;
+  height: 1px;
+  width: 1px;
+  scroll-snap-align: start;
+}
+
+.hueco i + i {
+  top: calc(50cqh - 118px);
+}
+
+.panel {
+  min-height: 100cqh;
+  scroll-snap-align: start;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  background: var(--noche);
+  box-shadow: var(--filo), 0 -10px 30px rgb(0 0 0 / 0.5);
+  pointer-events: auto;
+}
+
+.cabecera {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 0 16px 8px;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  border-bottom: 1px solid var(--linea);
+  background: var(--noche);
+}
+
+.cabecera > :global(.error) {
+  flex: 1 1 100%;
+}
+
+.cabecera a {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--crema);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.manija {
+  flex: 1 1 calc(100% + 32px); /* más lo que se comen los márgenes, para quedarse con el renglón */
+  height: 28px;
+  margin: 0 -16px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--linea-fuerte), var(--linea-fuerte)) center 11px / 40px 5px no-repeat;
+}
+
+.cuenta {
+  flex: 1;
+  min-width: 0;
+  color: var(--suave);
+  font-size: 15px;
+}
+
+.pie {
+  padding: 14px 16px;
+  color: var(--suave);
+  font-size: 15px;
+}
+
+.pie a {
+  color: var(--crema);
+  font-weight: 700;
+}
+
+/* ───────────── La tarjeta sobre el punto ───────────── */
+
+.tarjeta {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+}
+
+.tarjeta > a {
+  max-width: 270px;
+  padding: 8px 14px 8px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--r-l);
+  background: var(--sup-1);
+  box-shadow: var(--sombra-2);
+  color: var(--suave);
+  font-size: 14px;
+  line-height: 1.25;
+  text-decoration: none;
+  animation: asomar 260ms var(--resorte);
+  transition: scale var(--t-resorte) var(--resorte-vivo);
+}
+
+.tarjeta > a:active {
+  scale: 0.96;
+}
+
+.tarjeta > a > span,
+.nota {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.tarjeta strong {
+  color: var(--oro);
+  font: 800 18px/1.1 var(--fuente-pintada), Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta .cara {
+  width: 54px;
+  height: 54px;
+}
+
+.nota {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 8px;
+  color: #ffe3c2;
+  font-weight: 700;
+}
+
+.nota svg {
+  width: 84px;
+  height: 14px;
+}
+
+@keyframes asomar {
+  from { opacity: 0; scale: 0.9; }
+}
+
+/* Con poca altura (acostado o con mucho zoom) la manija se queda arriba y no roba lugar a la lista. */
+@media (max-height: 480px) and (max-width: 899px) {
+  .cabecera {
+    position: static;
+  }
+}
+
+@media (min-width: 900px) {
+  .principal {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / 400px minmax(0, 1fr);
+  }
+
+  .marco,
+  .busqueda,
+  .hoja {
+    position: relative;
+    inset: auto;
+  }
+
+  .marco {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .marco :global(.maplibregl-ctrl-top-right) {
+    top: 6px;
+  }
+
+  .busqueda {
+    padding: 16px;
+  }
+
+  .busqueda input {
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.55);
+  }
+
+  .hoja {
+    scroll-snap-type: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--linea-fuerte) transparent;
+    pointer-events: auto;
+  }
+
+  .hueco,
+  .manija {
+    display: none;
+  }
+
+  .panel,
+  .cabecera {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

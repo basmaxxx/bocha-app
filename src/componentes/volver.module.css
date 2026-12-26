@@ -1,0 +1,18 @@
+.volver {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--filo);
+  color: var(--crema);
+  transition: scale var(--t-resorte) var(--resorte-vivo);
+}
+
+.volver:active {
+  scale: 0.86;
+  transition: scale var(--t-rapido) ease-out;
+}

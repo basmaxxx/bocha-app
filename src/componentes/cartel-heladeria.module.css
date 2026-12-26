@@ -5,7 +5,7 @@
 
 .cartel {
   display: block;
-  width: min(100%, 460px);
+  width: min(100%, 350px);
   height: auto;
   margin: 0 auto;
   overflow: visible;
@@ -31,4 +31,11 @@
 
 .tubo {
   font-family: var(--fuente-neon), sans-serif;
+}
+
+.letras {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }

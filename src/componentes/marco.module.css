@@ -1,23 +1,15 @@
-.pagina {
-  min-height: 100dvh;
-  display: grid;
-  grid-template: 1fr auto / minmax(0, 1fr);
-}
-
 .contenido {
   width: min(100%, 592px);
   margin: 0 auto;
-  padding: 24px 16px 40px;
+  padding: max(24px, env(safe-area-inset-top)) 16px 40px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 24px;
 }
 
-.contenido h1 {
-  color: var(--oro);
-  font-size: clamp(30px, 8vw, 40px);
-}
-
-.contenido h2 {
-  font-size: 27px;
+@media (min-width: 1000px) {
+  .contenido {
+    padding-top: 36px;
+  }
 }

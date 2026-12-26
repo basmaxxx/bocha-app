@@ -1,0 +1,36 @@
+.credito {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 14px;
+  color: var(--suave);
+  font-size: 13px;
+}
+
+/* Así pide Google que se escriba su marca: sin negrita, en blanco y en un solo renglón. */
+.marca {
+  color: #fff;
+  font: 400 14px/1.4 Roboto, var(--fuente-texto), sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.credito a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.credito img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}

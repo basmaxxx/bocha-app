@@ -1,0 +1,67 @@
+.arriba {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arriba h1 {
+  font-size: 26px;
+}
+
+.mias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 10px;
+}
+
+.comentarios {
+  display: grid;
+  gap: 14px;
+}
+
+.comentario {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linea);
+  scroll-margin-top: 16px;
+}
+
+.comentario:target {
+  box-shadow: inset 4px 0 0 var(--tubo);
+  padding-left: 12px;
+}
+
+.autor {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.autor a {
+  color: var(--crema);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.autor time {
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.texto {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.formulario {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.formulario label {
+  font-weight: 700;
+}

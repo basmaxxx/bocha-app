@@ -20,3 +20,7 @@ export const conComa = (n: number) => String(n).replace(".", ",");
 /** Para promedios: siempre un decimal, "4,0". */
 export const promedio = (n: number) => n.toFixed(1).replace(".", ",");
 export const contar = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
+
+/** Metros en palabras: "a 120 m", "a 1,3 km". */
+export const distancia = (metros: number) =>
+  metros < 950 ? `a ${Math.max(10, Math.round(metros / 10) * 10)} m` : `a ${(metros / 1000).toFixed(1).replace(".", ",")} km`;

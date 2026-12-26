@@ -1,0 +1,63 @@
+.puntaje {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.puntaje legend {
+  padding: 0;
+  font: 700 18px/1.3 var(--fuente-texto), sans-serif;
+}
+
+.bochas {
+  position: relative;
+  max-width: 340px;
+  margin-top: 8px;
+  padding-block: 8px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  cursor: pointer;
+  /* De costado puntúa; de arriba abajo se sigue desplazando la página. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bochas > svg {
+  width: 100%;
+  overflow: visible;
+  transition: scale var(--t-resorte) var(--resorte-vivo);
+}
+
+.bochas > svg[data-carga] {
+  scale: 1.08;
+}
+
+.apagada {
+  fill: #3a1f1d;
+  stroke: #946860;
+}
+
+.encendida {
+  fill: #ff5a38;
+}
+
+.bochas:has(:focus-visible) {
+  outline: 3px solid var(--oro);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.puntaje output {
+  min-height: 44px;
+  color: var(--suave);
+  font: 24px/44px var(--fuente-neon), sans-serif;
+}
+
+.puntaje output[data-puesto] {
+  color: #ffe3c2;
+  font-size: 44px;
+}

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { hace } from "@/lib/fechas";
+import { leerPortadas } from "@/lib/heladerias";
 import type { Resena } from "@/lib/resenas";
 import { Avatar } from "./avatar";
 import { Bochas } from "./bochas";
 import { BotonLike } from "./boton-like";
+import { EnlaceHeladeria } from "./enlace-heladeria";
 import { Foto } from "./foto";
 import { Sabores } from "./sabores";
 import estilos from "./tarjeta-resena.module.css";
@@ -12,24 +14,34 @@ import estilos from "./tarjeta-resena.module.css";
  * "sin" evita repetir lo que la página ya dice: en una ficha sobra
  * la heladería, y en un perfil, la persona.
  */
-export function TarjetaResena({ r, sin }: { r: Resena; sin?: "heladeria" | "autor" }) {
+export function TarjetaResena({ r, sin, portada }: { r: Resena; sin?: "heladeria" | "autor"; portada?: string }) {
   return (
     <article className={estilos.tarjeta}>
       {sin !== "autor" && (
         <p className={estilos.persona}>
-          <Avatar usuario={r.usuario} gusto={r.gusto} foto={r.foto_autor} />
-          {r.usuario ? <Link href={`/perfil/${r.usuario}`}>@{r.usuario}</Link> : <strong>Usuario eliminado</strong>}
+          {r.usuario ? (
+            <Link href={`/perfil/${r.usuario}`}>
+              <Avatar usuario={r.usuario} gusto={r.gusto} foto={r.foto_autor} />@{r.usuario}
+            </Link>
+          ) : (
+            <strong><Avatar usuario={null} gusto={null} foto={null} />Usuario eliminado</strong>
+          )}
           <Fecha r={r} />
         </p>
       )}
       {sin !== "heladeria" && (
-        <h2 className={estilos.lugar}>
-          <Link href={`/heladeria/${r.heladeria_id}`}>{r.heladeria}</Link>
-        </h2>
+        <EnlaceHeladeria
+          h={{ id: r.heladeria_id, nombre: r.heladeria, barrio: r.barrio, verificada: r.verificada ?? false, foto: portada }}
+          className={estilos.lugar}
+        >
+          <span>
+            <h2>{r.heladeria}</h2>
+            {r.verificada ? r.barrio : `${r.barrio}, sin verificar`}
+          </span>
+        </EnlaceHeladeria>
       )}
       <p className={estilos.nota}>
         <Bochas puntaje={r.puntaje} />
-        {sin !== "heladeria" && <span>{r.verificada ? r.barrio : `${r.barrio}, sin verificar`}</span>}
         {sin === "autor" && <Fecha r={r} />}
       </p>
       {r.oculta && <p className="error">Moderación ocultó esta reseña. Solo la ves vos.</p>}
@@ -58,18 +70,20 @@ function Fecha({ r }: { r: Resena }) {
   );
 }
 
-export function ListaResenas({ resenas, siguiente, base, sin }: {
+export async function ListaResenas({ resenas, siguiente, base, sin }: {
   resenas: Resena[];
   siguiente: string | null;
   /** Dirección de esta lista, para armar el link a las anteriores. */
   base: string;
   sin?: "heladeria" | "autor";
 }) {
+  // En la ficha no hacen falta: todas las reseñas son de la misma heladería.
+  const portadas = sin === "heladeria" ? null : await leerPortadas([...new Set(resenas.map((r) => r.heladeria_id))]);
   return (
-    <div>
-      {resenas.map((r) => <TarjetaResena key={r.id} r={r} sin={sin} />)}
+    <div className={estilos.lista}>
+      {resenas.map((r) => <TarjetaResena key={r.id} r={r} sin={sin} portada={portadas?.get(r.heladeria_id)} />)}
       {siguiente && (
-        <Link href={`${base}${base.includes("?") ? "&" : "?"}antes=${encodeURIComponent(siguiente)}`} className={estilos.mas}>
+        <Link href={`${base}${base.includes("?") ? "&" : "?"}antes=${encodeURIComponent(siguiente)}`} className={`boton-calmo ${estilos.mas}`}>
           Ver anteriores
         </Link>
       )}

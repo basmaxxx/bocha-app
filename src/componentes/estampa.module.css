@@ -1,0 +1,27 @@
+.estampa {
+  display: block;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: var(--r-m);
+  background: radial-gradient(circle at 50% 40%, #3b1f1d, var(--esmalte) 78%);
+  box-shadow: var(--filo);
+  object-fit: cover;
+}
+
+.halo,
+.tubo {
+  fill: none;
+  stroke: var(--gusto);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.halo {
+  stroke-width: 7;
+  opacity: 0.2;
+}
+
+.tubo {
+  stroke-width: 2.2;
+}

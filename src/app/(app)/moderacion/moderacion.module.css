@@ -1,0 +1,64 @@
+.seccion {
+  display: grid;
+  gap: 16px;
+}
+
+.caso {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--esmalte);
+  overflow-wrap: anywhere;
+}
+
+.caso h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.caso h3 a {
+  color: var(--oro);
+}
+
+.caso blockquote {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--chapa);
+}
+
+.meta {
+  color: var(--suave);
+  font-size: 15px;
+}
+
+.foto {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 8px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 10px;
+}
+
+.fusionar summary {
+  padding: 8px 0;
+  color: var(--suave);
+  cursor: pointer;
+}
+
+.fusionar form {
+  display: grid;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.fusionar label {
+  display: grid;
+  gap: 6px;
+}
+

@@ -1,0 +1,13 @@
+.techo {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#b9565c, #3b1418);
+  border-bottom: 3px solid var(--cromo);
+  padding-top: env(safe-area-inset-top);
+}
+
+.cartel {
+  width: min(100%, 390px);
+  margin: 0 auto;
+}
+

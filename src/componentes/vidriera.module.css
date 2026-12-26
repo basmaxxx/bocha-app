@@ -5,12 +5,32 @@
   font-size: 14px;
   line-height: 1.3;
   text-decoration: none;
+  transition: scale var(--t-resorte) var(--resorte-vivo);
 }
 
-.vidriera svg {
+.vidriera:active {
+  scale: 0.96;
+  transition: scale var(--t-rapido) ease-out;
+}
+
+.ventana {
+  position: relative;
   display: block;
-  width: 100%;
   margin-bottom: 8px;
+  aspect-ratio: 171 / 136;
+}
+
+.ventana img,
+.ventana svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ventana img {
+  padding: 4%;
+  object-fit: cover;
 }
 
 .vidriera strong {

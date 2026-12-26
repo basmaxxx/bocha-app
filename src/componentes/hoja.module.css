@@ -1,0 +1,67 @@
+.hoja {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--crema);
+  overflow: hidden;
+}
+
+.hoja[open] {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+}
+
+.hoja::backdrop {
+  background: rgb(8 3 3 / 0.62);
+  animation: aparecer 220ms;
+}
+
+.hoja[data-yendose]::backdrop {
+  opacity: 0;
+  transition: opacity 240ms;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+}
+
+.panel {
+  width: min(100%, 520px);
+  max-height: 88dvh;
+  padding: 0 20px max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  background: var(--sup-1);
+  box-shadow: var(--sombra-2);
+}
+
+.manija {
+  margin: 0 -20px;
+  padding: 26px 20px 14px;
+  background: linear-gradient(var(--linea-fuerte), var(--linea-fuerte)) center 10px / 40px 5px no-repeat;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.manija h2 {
+  font-size: 23px;
+}
+
+@media (min-width: 700px) {
+  .hoja[open] {
+    align-items: center;
+  }
+
+  .panel {
+    border-radius: var(--r-xl);
+  }
+}

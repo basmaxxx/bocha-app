@@ -1,12 +1,16 @@
-.tarjeta {
+.lista {
   display: grid;
-  gap: 10px;
-  padding: 18px 0 10px;
-  border-bottom: 2px solid var(--linea);
+  gap: 14px;
 }
 
-.tarjeta:first-child {
-  padding-top: 0;
+.tarjeta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 16px 8px;
+  border-radius: var(--r-l);
+  background: var(--sup-1);
+  box-shadow: var(--sombra-1);
 }
 
 .persona {
@@ -19,6 +23,9 @@
 .persona strong {
   flex: 1;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--crema);
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -34,13 +41,31 @@
   font-size: 14px;
 }
 
-.lugar.lugar {
-  font-size: 31px;
+.lugar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--suave);
+  font-size: 14px;
+  line-height: 1.3;
+  text-decoration: none;
+  border-radius: var(--r-m);
+  transition: scale var(--t-resorte) var(--resorte-vivo);
 }
 
-.lugar a {
+.lugar:active {
+  scale: 0.98;
+  transition: scale var(--t-rapido) ease-out;
+}
+
+.lugar > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lugar h2 {
   color: var(--oro);
-  text-decoration: none;
+  font-size: var(--t-tarjeta);
 }
 
 .nota {
@@ -56,10 +81,11 @@
   margin-left: auto;
 }
 
+/* De borde a borde de la tarjeta, con el lugar reservado: al cargar, nada salta. */
 .foto {
-  width: 100%;
-  max-height: 480px;
-  border-radius: 10px;
+  width: calc(100% + 32px);
+  margin-inline: -16px;
+  aspect-ratio: 4 / 3;
   background: var(--chapa);
   object-fit: cover;
 }
@@ -88,13 +114,5 @@
 }
 
 .mas {
-  display: grid;
-  place-items: center;
-  min-height: 52px;
-  margin-top: 16px;
-  border: 2px solid var(--cromo);
-  border-radius: 8px;
-  color: var(--crema);
-  font-weight: 700;
-  text-decoration: none;
+  margin-top: 6px;
 }

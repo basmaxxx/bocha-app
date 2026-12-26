@@ -4,16 +4,11 @@
 }
 
 .pregunta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding: 14px;
-  border: 2px solid var(--tubo);
-  border-radius: 8px;
-  background: #2a1211;
+  display: grid;
+  gap: 12px;
 }
 
 .pregunta p {
-  flex: 1 1 100%;
+  padding-bottom: 6px;
+  color: var(--suave);
 }

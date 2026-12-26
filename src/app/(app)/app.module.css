@@ -1,0 +1,18 @@
+.pagina {
+  --alto-barra: calc(62px + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+}
+
+.pantalla {
+  min-width: 0;
+  min-height: 100dvh;
+  padding-bottom: var(--alto-barra);
+}
+
+/* En la compu, la barra pasa a ser un riel a la izquierda. */
+@media (min-width: 1000px) {
+  .pagina {
+    --alto-barra: 0px;
+    padding-left: 96px;
+  }
+}

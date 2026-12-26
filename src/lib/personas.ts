@@ -1,4 +1,5 @@
 import "server-only";
+import { leerPortadas } from "./heladerias";
 import { crearCliente } from "./supabase";
 
 const PERSONA = "id, usuario, gusto, foto";
@@ -20,7 +21,9 @@ export async function leerFavoritas(usuarioId: string) {
     .order("posicion");
   if (error) throw new Error("No se pudieron leer las favoritas", { cause: error });
   // Una heladería oculta por moderación llega vacía.
-  return data.flatMap((f) => (f.heladerias ? [f.heladerias] : []));
+  const favoritas = data.flatMap((f) => (f.heladerias ? [f.heladerias] : []));
+  const portadas = await leerPortadas(favoritas.map((h) => h.id));
+  return favoritas.map((h) => ({ ...h, foto: portadas.get(h.id) }));
 }
 
 /** Amigos y pedidos pendientes. Las reglas de la base solo devuelven los propios. */

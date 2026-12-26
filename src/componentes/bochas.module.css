@@ -2,7 +2,7 @@
   width: 120px;
   height: 20px;
   flex: none;
-  filter: drop-shadow(0 0 4px rgb(255 59 31 / 0.7));
+  overflow: visible;
 }
 
 .grandes {
@@ -11,9 +11,15 @@
 }
 
 .apagadas {
-  fill: #4f2a27;
+  /* Un tubo sin corriente: se ve cuántas faltan sin que brillen. */
+  fill: #3a1f1d;
+  stroke: #946860;
+  stroke-width: 1;
 }
 
 .encendidas {
   fill: #ff5a38;
+  stroke: rgb(255 59 31 / 0.35);
+  stroke-width: 3;
+  paint-order: stroke;
 }

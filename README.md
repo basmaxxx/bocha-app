@@ -46,9 +46,10 @@ En https://console.cloud.google.com:
 - `supabase/tests/`: pruebas de esos permisos. Toda tabla nueva necesita las suyas.
 - `src/proxy.ts`: renueva la sesión y define qué puede cargar el navegador.
 - `src/lib/sesion.ts`: `exigirPerfil()` protege las páginas internas.
+- `src/lib/google.ts` y `src/app/foto-local/`: la foto de Google Maps, sin que la clave salga del servidor.
 - `src/app/foto/`: entrega las fotos. No tienen dirección pública: la base decide quién ve cada una.
-- `src/app/avisos/flujo/`: avisa en vivo. El navegador deja abierta una conexión con nuestro servidor, y el servidor escucha los cambios de la base.
-- `src/app/moderacion/`: panel para revisar reportes.
+- `src/app/(app)/avisos/flujo/`: avisa en vivo. El navegador deja abierta una conexión con nuestro servidor, y el servidor escucha los cambios de la base.
+- `src/app/(app)/moderacion/`: panel para revisar reportes.
 - `src/lib/abrir-mapa.ts` y `src/lib/estilo-mapa.ts`: el mapa y sus colores.
 
 ## Mapa y datos
@@ -56,6 +57,22 @@ En https://console.cloud.google.com:
 - Barrios y heladerías iniciales: colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), licencia ODbL. La atribución tiene que quedar visible.
 - Fondo del mapa: [OpenFreeMap](https://openfreemap.org). El navegador lo pide directo, así que ese servicio ve la IP de cada visitante; hay que decirlo en la política de privacidad.
 - La base decide el barrio a partir del punto y rechaza lo que cae fuera de CABA.
+
+## Fotos de Google Maps (opcional)
+
+Mientras nadie de Bocha suba una, la ficha muestra la foto que el local tiene en Google Maps. Sin clave, la app funciona igual y queda el cartel de neón.
+
+1. En Google Cloud, activá la facturación del proyecto y habilitá **Places API (New)**.
+2. Antes de crear la clave, poné los topes en **Cuotas**, dentro de esa API:
+   - pedidos de fotos (`GetPhotoMedia`) por día: **32**
+   - búsquedas de texto (`SearchText`) por día: **160**
+
+   Así el mes no pasa de lo gratuito: 1.000 fotos y 5.000 búsquedas. Un presupuesto solo avisa; la cuota corta.
+3. Creá una clave de API restringida a Places API (New) y pegala en `GOOGLE_MAPS_API_KEY`: en `.env.local` y, para la versión publicada, en Vercel.
+
+La base lleva además su propia cuenta y frena en 900 fotos por mes (`gastar_foto_de_google`).
+
+Reglas de Google que el código respeta: no se guarda la foto, solo el identificador del lugar; se nombra a Google Maps y a quien la sacó; nunca va junto a nuestro mapa.
 
 ## Nombrar a quien modera
 

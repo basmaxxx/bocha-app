@@ -1,0 +1,55 @@
+.busqueda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.lista {
+  margin: 12px 0 0;
+  padding: 0 14px;
+  border-radius: var(--r-l);
+  background: var(--sup-1);
+  box-shadow: var(--sombra-1);
+  list-style: none;
+}
+
+.lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.lista li + li {
+  border-top: 1px solid var(--linea);
+}
+
+.ayuda {
+  margin-top: 8px;
+  color: var(--suave);
+  font-size: 15px;
+}
+
+.compartir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.lista a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--crema);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.lista button {
+  min-height: 44px;
+  font-size: 15px;
+}

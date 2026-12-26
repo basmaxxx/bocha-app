@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Asap, Oleo_Script, Sansita, Tilt_Neon } from "next/font/google";
 import { connection } from "next/server";
+import { Tacto } from "@/componentes/tacto";
 import "./global.css";
 
 const texto = Asap({ subsets: ["latin"], variable: "--fuente-texto" });
@@ -13,7 +14,11 @@ export const metadata: Metadata = {
   description: "Reseñá las heladerías de Buenos Aires con tus amigos.",
 };
 
-export const viewport: Viewport = { themeColor: "#1a0d0e", colorScheme: "dark" };
+export const viewport: Viewport = {
+  themeColor: "#1a0d0e",
+  colorScheme: "dark",
+  viewportFit: "cover", // hasta los bordes del teléfono; cada pantalla deja libre la muesca
+};
 
 export default async function Raiz({ children }: LayoutProps<"/">) {
   // Arma cada página al pedirla: una generada de antemano no lleva el nonce de la
@@ -24,7 +29,10 @@ export default async function Raiz({ children }: LayoutProps<"/">) {
       lang="es-AR"
       className={`${texto.variable} ${pintada.variable} ${cursiva.variable} ${neon.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <Tacto />
+        {children}
+      </body>
     </html>
   );
 }

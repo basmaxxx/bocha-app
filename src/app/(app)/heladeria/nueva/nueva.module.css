@@ -1,0 +1,81 @@
+.formulario {
+  display: grid;
+  gap: 20px;
+}
+
+.campo {
+  display: grid;
+  gap: 8px;
+}
+
+.campo label,
+.campo h2 {
+  font: 700 18px/1.3 var(--fuente-texto), sans-serif;
+}
+
+.campo > :global(.error):empty {
+  display: none;
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.marco {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: var(--r-l);
+  box-shadow: 0 0 0 1px var(--linea-fuerte);
+  background: #21100f;
+}
+
+/* Dos clases: maplibre-gl.css también define "position" para este elemento. */
+.marco .mapa {
+  position: absolute;
+  inset: 0;
+}
+
+.marca {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.parecidas {
+  display: grid;
+  gap: 12px;
+  padding: 20px 16px;
+  background: var(--chapa);
+  border-radius: var(--r-l);
+}
+
+.parecidas ul {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.parecidas li {
+  display: grid;
+}
+
+.parecidas a {
+  color: var(--oro);
+  font: 800 21px/1.3 var(--fuente-pintada), Georgia, serif;
+}
+
+.acercar {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--sup-1);
+}

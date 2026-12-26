@@ -1,49 +1,44 @@
-.reportar {
-  color: var(--suave);
-  font-size: 15px;
-}
-
-.reportar summary {
-  width: fit-content;
-  padding: 10px 0;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.reportar form {
+.formulario {
   display: grid;
   gap: 12px;
-  padding: 16px;
-  border-radius: 8px;
-  background: var(--esmalte);
-  color: var(--crema);
 }
 
-.reportar fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.reportar legend {
-  padding: 0 0 4px;
+.formulario > label {
   font-weight: 700;
 }
 
-.reportar fieldset label {
-  min-height: 44px;
+/* Una lista agrupada, como las de los ajustes del teléfono. */
+.formulario fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--sup-2);
+  overflow: hidden;
+}
+
+.formulario fieldset label {
+  min-height: 50px;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.reportar input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--rojo);
+.formulario fieldset label + label {
+  border-top: 1px solid var(--linea);
 }
 
-.gracias {
-  color: var(--suave);
-  font-size: 15px;
+.formulario fieldset label:active,
+.formulario fieldset label:has(:checked) {
+  background: rgb(255 106 72 / 0.12);
+}
+
+.formulario input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--tubo);
 }

@@ -14,7 +14,7 @@
 .grande {
   width: 88px;
   height: 88px;
-  border: 2px solid var(--tubo);
-  box-shadow: var(--brillo);
+  border: 3px solid var(--crema);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
   font-size: 46px;
 }

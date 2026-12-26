@@ -95,6 +95,12 @@ isOneToOne: false
       foreignKeyName: "avisos_resena_id_fkey"
       columns: ["resena_id"]
 isOneToOne: false
+      referencedRelation: "portadas"
+      referencedColumns: ["resena_id"]
+    },{
+      foreignKeyName: "avisos_resena_id_fkey"
+      columns: ["resena_id"]
+isOneToOne: false
       referencedRelation: "resenas"
       referencedColumns: ["id"]
     },{
@@ -181,6 +187,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "perfiles_completos"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "comentarios_resena_id_fkey"
+      columns: ["resena_id"]
+isOneToOne: false
+      referencedRelation: "portadas"
+      referencedColumns: ["resena_id"]
     },{
       foreignKeyName: "comentarios_resena_id_fkey"
       columns: ["resena_id"]
@@ -307,6 +319,12 @@ isOneToOne: false
       foreignKeyName: "likes_resena_id_fkey"
       columns: ["resena_id"]
 isOneToOne: false
+      referencedRelation: "portadas"
+      referencedColumns: ["resena_id"]
+    },{
+      foreignKeyName: "likes_resena_id_fkey"
+      columns: ["resena_id"]
+isOneToOne: false
       referencedRelation: "resenas"
       referencedColumns: ["id"]
     },{
@@ -417,6 +435,12 @@ isOneToOne: false
       foreignKeyName: "resena_sabores_resena_id_fkey"
       columns: ["resena_id"]
 isOneToOne: false
+      referencedRelation: "portadas"
+      referencedColumns: ["resena_id"]
+    },{
+      foreignKeyName: "resena_sabores_resena_id_fkey"
+      columns: ["resena_id"]
+isOneToOne: false
       referencedRelation: "resenas"
       referencedColumns: ["id"]
     },{
@@ -510,6 +534,12 @@ isOneToOne: false
       foreignKeyName: "avisos_resena_id_fkey"
       columns: ["resena_id"]
 isOneToOne: false
+      referencedRelation: "portadas"
+      referencedColumns: ["resena_id"]
+    },{
+      foreignKeyName: "avisos_resena_id_fkey"
+      columns: ["resena_id"]
+isOneToOne: false
       referencedRelation: "resenas"
       referencedColumns: ["id"]
     },{
@@ -527,6 +557,20 @@ isOneToOne: false
                   ComputedFields: never
                   Relationships: [
                     
+                  ]
+                },"portadas": {
+                  Row: {
+                    "foto": string | null,"heladeria_id": string,"resena_id": string,"usuario": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "resenas_heladeria_id_fkey"
+      columns: ["heladeria_id"]
+isOneToOne: false
+      referencedRelation: "heladerias"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"puntajes": {
                   Row: {
@@ -599,6 +643,9 @@ isOneToOne: false
                            },
 "fusionar_heladerias":
 { Args: { "correcta": string,"repetida": string }; Returns: undefined
+                           },
+"gastar_foto_de_google":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "guardar_resena":
 { Args: { "comentario": string,"gustos": (number)[],"heladeria": string,"nota": number,"ruta_foto": string }; Returns: string

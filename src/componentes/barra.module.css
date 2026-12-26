@@ -1,37 +1,63 @@
 .barra {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
   display: flex;
   justify-content: center;
-  gap: 2px;
-  padding: 8px 8px max(8px, env(safe-area-inset-bottom));
-  background: var(--esmalte);
-  border-top: 3px solid var(--cromo);
+  padding: 0 6px env(safe-area-inset-bottom);
+  border-top: 1px solid var(--linea);
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
 }
 
 .barra a {
+  position: relative;
   flex: 0 1 120px;
   min-width: 0;
-  min-height: 48px;
+  height: 61px;
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 2px;
-  color: var(--crema);
-  font-size: 13px;
+  gap: 3px;
+  color: var(--suave);
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .barra a[aria-current] {
-  color: #ff8a66;
+  color: #ffb199;
+}
+
+/* La pestaña activa lleva su tubito encendido: no depende solo del color. */
+.barra a[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--tubo);
+  box-shadow: var(--brillo-1);
+}
+
+.barra a[aria-current]:not([data-destacado]) .icono svg {
+  fill: rgb(255 106 72 / 0.28);
 }
 
 .icono {
   position: relative;
   display: grid;
   place-items: center;
+  transition: scale var(--t-resorte) var(--resorte-vivo);
+}
+
+.barra a:active .icono {
+  scale: 0.84;
+  transition: scale var(--t-rapido) ease-out;
 }
 
 .icono > span {
@@ -39,11 +65,43 @@
 }
 
 .barra a[data-destacado] .icono {
-  width: 44px;
-  height: 28px;
-  border: 2px solid var(--tubo);
-  border-radius: 14px;
-  background: var(--rojo);
-  box-shadow: var(--brillo);
+  width: 50px;
+  height: 31px;
+  border: 1.5px solid var(--tubo);
+  border-radius: 16px;
+  background: linear-gradient(#d02c20, #b01c14);
   color: #fff1dc;
+}
+
+@media (hover: hover) {
+  .barra a:hover {
+    color: var(--crema);
+  }
+}
+
+@media (min-width: 1000px) {
+  .barra {
+    inset: 0 auto 0 0;
+    width: 96px;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 24px 0;
+    border-top: 0;
+    border-right: 1px solid var(--linea);
+  }
+
+  .barra a {
+    flex: none;
+    height: 66px;
+    font-size: 13px;
+  }
+
+  .barra a[aria-current]::before {
+    top: 20px;
+    left: 0;
+    width: 3px;
+    height: 26px;
+    border-radius: 0 3px 3px 0;
+  }
 }

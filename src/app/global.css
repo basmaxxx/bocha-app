@@ -10,14 +10,73 @@
   --luz: #ff3b1f;
   --cromo: #a79c96;
   --chapa: #22352f;
-  --linea: #4a2c2a;
-  --brillo: 0 0 10px var(--luz), inset 0 0 10px rgb(255 59 31 / 0.55);
+
+  /* Superficies: cuanto más cerca, más clara. */
+  --sup-1: #291617;
+  --sup-2: #3a2221;
+  --vidrio: rgb(16 7 8 / 0.8);
+  --linea: #5b3531;
+  --linea-fuerte: #946860; /* borde de lo que se completa: 3:1 contra el fondo */
+
+  /* Relieve: un filo de luz arriba, como el canto de una chapa esmaltada. */
+  --filo: inset 0 1px 0 rgb(255 232 190 / 0.13), inset 0 0 0 1px rgb(255 232 190 / 0.06);
+  --sombra-1: var(--filo), 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.25);
+  --sombra-2: var(--filo), 0 12px 32px rgb(0 0 0 / 0.5);
+
+  /* Neón: por pantalla brillan el cartel, el puntaje principal y una sola acción. */
+  --brillo-1: 0 0 8px rgb(255 59 31 / 0.6);
+  --brillo: 0 0 12px rgb(255 59 31 / 0.55), inset 0 0 8px rgb(255 59 31 / 0.35);
+  --brillo-letra: 0 0 3px #ff7a4a, 0 0 12px var(--luz);
+
+  --r-s: 8px; /* placas */
+  --r-m: 12px; /* botones, campos, miniaturas */
+  --r-l: 18px; /* tarjetas */
+  --r-xl: 26px; /* hojas */
+
+  --t-h1: clamp(30px, 8.5vw, 36px);
+  --t-h2: 25px;
+  --t-tarjeta: 23px;
+
+  /*
+   * Movimiento. Los resortes salen de la fórmula de un oscilador amortiguado:
+   * "suave" llega sin rebote visible; "vivo" se pasa un poco y vuelve.
+   */
+  --t-rapido: 120ms;
+  --t-medio: 280ms;
+  --t-resorte: 520ms;
+  --salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --resorte: var(--salida);
+  --resorte-vivo: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Un navegador sin linear() anularía la transición entera: se queda con las curvas de arriba. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --resorte: linear(0, 0.078, 0.242, 0.423, 0.586, 0.719, 0.819, 0.89, 0.938, 0.969, 0.988, 0.998, 1.003, 1.005, 1.005, 1.004, 1.004, 1.003, 1.002, 1.001, 1);
+    --resorte-vivo: linear(0, 0.09, 0.295, 0.535, 0.756, 0.929, 1.045, 1.107, 1.126, 1.117, 1.092, 1.062, 1.033, 1.011, 0.996, 0.987, 0.984, 0.985, 0.988, 0.992, 0.995, 0.998, 1, 1.002, 1.002, 1.002, 1.002, 1.001, 1);
+  }
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  /* Sin esto, el iPhone agranda la letra solo al girarlo. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Con una hoja abierta, lo de atrás no se mueve. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* La barra de abajo es fija: al recorrer con el teclado no tiene que tapar nada. */
+html {
+  scroll-padding-block: 16px 90px;
 }
 
 body {
@@ -42,6 +101,15 @@ h2 {
   text-wrap: balance;
 }
 
+h1 {
+  color: var(--oro);
+  font-size: var(--t-h1);
+}
+
+h2 {
+  font-size: var(--t-h2);
+}
+
 button,
 input,
 select,
@@ -59,37 +127,71 @@ button:disabled {
   opacity: 0.7;
 }
 
+/* Dos tonos: el dorado se pierde sobre el techo rosado y las fotos; el aro oscuro lo separa. */
 :focus-visible {
   outline: 3px solid var(--oro);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--noche);
+}
+
+/* Sin demora ni destello gris al tocar: la respuesta la da cada control. */
+a,
+button,
+label,
+summary,
+input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.boton,
+.boton-calmo {
+  border-radius: var(--r-m);
+  color: #fff6e6;
+  transition: scale var(--t-resorte) var(--resorte-vivo), filter var(--t-medio), background-color var(--t-medio);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .boton {
   min-height: 52px;
   padding: 0 24px;
-  border: 2px solid var(--tubo);
-  border-radius: 8px;
-  background: var(--rojo);
+  border: 1.5px solid var(--tubo);
+  background: linear-gradient(#d02c20, #b01c14);
   box-shadow: var(--brillo);
-  color: #fff6e6;
   font-size: 17px;
   font-weight: 700;
 }
 
 .boton-calmo {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 2px solid var(--cromo);
-  border-radius: 8px;
-  background: transparent;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  background: var(--sup-2);
+  box-shadow: var(--sombra-1);
   font-weight: 600;
+}
+
+/* Baja rápido con el dedo y vuelve con resorte al soltar. */
+.boton:active,
+.boton-calmo:active {
+  scale: 0.96;
+  filter: brightness(1.15);
+  transition-duration: var(--t-rapido);
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  .boton:hover:not(:active),
+  .boton-calmo:hover:not(:active) {
+    filter: brightness(1.14);
+  }
 }
 
 a.boton,
 a.boton-calmo {
   display: inline-grid;
   place-items: center;
-  color: #fff6e6;
   text-align: center;
   text-decoration: none;
 }
@@ -106,16 +208,36 @@ a.boton-calmo {
   text-decoration: underline;
 }
 
+/* Los campos van hundidos y los botones, en relieve: se distinguen sin leerlos. */
+input:where(:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"])),
 textarea,
 select {
   width: 100%;
-  padding: 12px 14px;
-  border: 2px solid var(--cromo);
-  border-radius: 8px;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--r-m);
   background: var(--esmalte);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.55);
+  /* Con menos de 16 px, el iPhone hace zoom solo al tocar el campo. */
+  font-size: 16px;
+  transition: border-color var(--t-medio), box-shadow var(--t-medio);
+}
+
+:is(input, textarea)::placeholder {
+  color: var(--suave);
+  opacity: 1;
+}
+
+:where(input:not([type="checkbox"], [type="radio"]), textarea, select):focus-visible {
+  border-color: var(--tubo);
+  outline: 2px solid var(--tubo);
+  outline-offset: 1px;
 }
 
 textarea {
+  padding-block: 12px;
   resize: vertical;
 }
 
@@ -157,10 +279,71 @@ textarea {
 }
 
 .maplibregl-map .maplibregl-ctrl-group {
-  background: var(--crema);
+  background: var(--sup-2);
+  border-radius: var(--r-m);
+  box-shadow: var(--sombra-2);
+  overflow: hidden;
+}
+
+/* Los íconos de la librería son negros; así quedan crema. */
+.maplibregl-map .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+  filter: invert(1) sepia(0.4) brightness(1.1);
+}
+
+.maplibregl-map .maplibregl-ctrl-group button + button {
+  border-top-color: var(--linea);
 }
 
 .maplibregl-map .maplibregl-ctrl-group button {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+}
+
+/* React manda la página por partes. Los dibujos que viajan aparte los esconde con un atributo
+   "style", que nuestra CSP bloquea: se esconden desde acá. */
+body > svg[id^="S:"] {
+  display: none;
+}
+
+/* ───────────── Transiciones entre pantallas ───────────── */
+
+/* Nunca frenan: se puede tocar mientras se mueven. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+/* La estampa de la lista crece hasta ser la portada de la ficha. */
+::view-transition-group(.viaje) {
+  animation-duration: 460ms;
+  animation-timing-function: var(--resorte);
+}
+
+::view-transition-old(.viaje),
+::view-transition-new(.viaje) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* Quien pidió menos movimiento recibe fundidos cortos, sin desplazamientos ni rebotes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color !important;
+    transition-duration: 120ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

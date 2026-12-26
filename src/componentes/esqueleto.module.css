@@ -1,0 +1,58 @@
+.hueso {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--sup-2);
+  animation: respirar 1.4s ease-in-out infinite alternate;
+}
+
+.hueso[data-tipo="titulo"] { width: 55%; height: 24px; }
+.hueso[data-tipo="corta"] { width: 38%; }
+.hueso[data-tipo="circulo"] { width: 42px; height: 42px; flex: none; border-radius: 50%; }
+.hueso[data-tipo="cuadro"] { width: 60px; height: 60px; flex: none; border-radius: var(--r-m); }
+.hueso[data-tipo="boton"] { height: 52px; border-radius: var(--r-m); }
+
+/* Si tarda poco, ni se llega a ver: aparece recién a los 150 ms. */
+.lista,
+.tarjeta,
+.frente {
+  animation: aparecer 200ms 150ms backwards;
+}
+
+.lista {
+  display: grid;
+  gap: 14px;
+}
+
+.tarjeta {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--r-l);
+  background: var(--sup-1);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fila > div {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+}
+
+.frente {
+  height: 330px;
+  background: linear-gradient(#4c4348, #8a6f6c);
+}
+
+@keyframes respirar {
+  to { opacity: 0.45; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+}

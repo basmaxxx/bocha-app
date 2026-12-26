@@ -1,0 +1,91 @@
+.frente {
+  position: relative;
+  background: repeating-linear-gradient(0deg, #213831 0 2px, transparent 2px 22px) #2c463f;
+  border-bottom: 4px solid #ffe8be;
+  box-shadow: 0 0 18px rgb(255 176 112 / 0.7);
+}
+
+.centro {
+  width: min(100%, 592px);
+  margin: 0 auto;
+  padding: max(22px, env(safe-area-inset-top)) 16px 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.persona {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 44px;
+}
+
+.persona > div {
+  min-width: 0;
+}
+
+.persona h1 {
+  font-size: clamp(20px, 6.2vw, 28px);
+  overflow-wrap: anywhere;
+}
+
+.persona p {
+  margin-top: 6px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.datos {
+  margin: 0;
+  padding: 14px 10px;
+  display: flex;
+  border-block: 2px solid #c9bfb8;
+  border-radius: 26px;
+  background: var(--esmalte);
+  text-align: center;
+}
+
+.datos div {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+.datos dt {
+  font-size: 14px;
+}
+
+.datos dd {
+  margin: 0;
+  color: #ffe3c2;
+  font: 38px/1 var(--fuente-neon), sans-serif;
+}
+
+.mios {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mios a {
+  background: var(--chapa);
+}
+
+.favoritas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+  margin-top: 12px;
+}
+
+.resenas {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 1000px) {
+  .favoritas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

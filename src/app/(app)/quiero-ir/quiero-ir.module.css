@@ -1,0 +1,11 @@
+.panel {
+  overflow: hidden;
+  border-radius: var(--r-l);
+  background: var(--sup-1);
+  box-shadow: var(--sombra-1);
+}
+
+.nota {
+  margin-top: 6px;
+  color: var(--suave);
+}

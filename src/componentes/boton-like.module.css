@@ -8,19 +8,64 @@
   background: transparent;
   font-size: 15px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.like:disabled {
-  opacity: 1;
+.corazon {
+  position: relative;
+  display: grid;
+  transition: scale var(--t-resorte) var(--resorte-vivo);
 }
 
-.like svg {
-  fill: none;
+.like:active .corazon {
+  scale: 0.8;
+  transition: scale var(--t-rapido) ease-out;
+}
+
+.corazon svg {
+  fill: transparent;
   stroke: currentColor;
 }
 
 .like[aria-pressed="true"] svg {
   fill: #ff5a38;
   stroke: #ff5a38;
-  filter: drop-shadow(0 0 4px rgb(255 59 31 / 0.7));
+}
+
+/* El anillo que se abre al dar like: una capa aparte, así solo cambian escala y opacidad. */
+.corazon::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 2px solid var(--tubo);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.like[data-recien][aria-pressed="true"] svg {
+  animation: latido var(--t-resorte) var(--resorte-vivo);
+}
+
+.like[data-recien][aria-pressed="true"] .corazon::after {
+  animation: anillo 420ms var(--salida);
+}
+
+.like[data-recien] .total {
+  animation: numero 200ms var(--salida);
+}
+
+@keyframes latido {
+  from { scale: 0.5; }
+}
+
+@keyframes anillo {
+  from { scale: 0.4; opacity: 1; }
+  to { scale: 1.15; opacity: 0; }
+}
+
+@keyframes numero {
+  from { translate: 0 8px; opacity: 0; }
 }
