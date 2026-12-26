@@ -1,0 +1,19 @@
+.forma {
+  display: grid;
+  gap: 8px;
+}
+
+.pregunta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid var(--tubo);
+  border-radius: 8px;
+  background: #2a1211;
+}
+
+.pregunta p {
+  flex: 1 1 100%;
+}

@@ -1,0 +1,18 @@
+.aviso {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.aviso h1 {
+  color: var(--oro);
+  font-size: 34px;
+}
+
+.aviso a {
+  color: var(--crema);
+}

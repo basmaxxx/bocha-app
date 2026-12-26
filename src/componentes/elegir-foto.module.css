@@ -1,0 +1,41 @@
+.foto {
+  display: grid;
+  gap: 12px;
+}
+
+.foto img {
+  width: 100%;
+  max-height: 360px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.foto img[data-redonda] {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+}
+
+.botones label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.botones label:has(:focus-visible) {
+  outline: 3px solid var(--oro);
+  outline-offset: 3px;
+}
+
+.botones input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}

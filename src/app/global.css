@@ -1,0 +1,166 @@
+:root {
+  color-scheme: dark;
+  --noche: #1a0d0e;
+  --esmalte: #100708;
+  --crema: #f7e9d2;
+  --suave: #cbaa9a;
+  --oro: #e0ae45;
+  --rojo: #c4231a;
+  --tubo: #ff6a48;
+  --luz: #ff3b1f;
+  --cromo: #a79c96;
+  --chapa: #22352f;
+  --linea: #4a2c2a;
+  --brillo: 0 0 10px var(--luz), inset 0 0 10px rgb(255 59 31 / 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--noche);
+  color: var(--crema);
+  font: 16px/1.5 var(--fuente-texto), system-ui, sans-serif;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--fuente-pintada), Georgia, serif;
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 3px;
+}
+
+.boton {
+  min-height: 52px;
+  padding: 0 24px;
+  border: 2px solid var(--tubo);
+  border-radius: 8px;
+  background: var(--rojo);
+  box-shadow: var(--brillo);
+  color: #fff6e6;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.boton-calmo {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--cromo);
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 600;
+}
+
+a.boton,
+a.boton-calmo {
+  display: inline-grid;
+  place-items: center;
+  color: #fff6e6;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Un botón que parece un link: para acciones secundarias. */
+.enlace {
+  width: fit-content;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--suave);
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--cromo);
+  border-radius: 8px;
+  background: var(--esmalte);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Solo para lectores de pantalla. */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.error {
+  color: #ffb39e;
+  font-weight: 600;
+}
+
+[data-gusto="sambayon"] { --gusto: #f2b632; }
+[data-gusto="dulce-de-leche"] { --gusto: #c98645; }
+[data-gusto="pistacho"] { --gusto: #a9c65c; }
+[data-gusto="limon"] { --gusto: #ffe45c; }
+[data-gusto="crema-del-cielo"] { --gusto: #7cc5ea; }
+[data-gusto="frutilla"] { --gusto: #ff8fa6; }
+
+/* Controles del mapa, con los colores de Bocha */
+.maplibregl-map {
+  font: inherit;
+}
+
+.maplibregl-map .maplibregl-ctrl-attrib.maplibregl-ctrl {
+  background: rgb(16 7 8 / 0.8);
+  color: var(--suave);
+  font-size: 11px;
+}
+
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  color: var(--suave);
+}
+
+.maplibregl-map .maplibregl-ctrl-group {
+  background: var(--crema);
+}
+
+.maplibregl-map .maplibregl-ctrl-group button {
+  width: 40px;
+  height: 40px;
+}

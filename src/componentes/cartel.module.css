@@ -1,0 +1,22 @@
+.cartel {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.neon {
+  font-family: var(--fuente-neon), sans-serif;
+  font-size: 74px;
+  letter-spacing: 5px;
+}
+
+.pintada {
+  font-family: var(--fuente-pintada), Georgia, serif;
+  font-weight: 800;
+}
+
+.cursiva {
+  font-family: var(--fuente-cursiva), Georgia, serif;
+  font-weight: 700;
+}

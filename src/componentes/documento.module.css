@@ -1,0 +1,35 @@
+.documento {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+.documento a {
+  color: var(--oro);
+}
+
+.documento h1 {
+  margin: 20px 0;
+  color: var(--oro);
+  font-size: 38px;
+}
+
+.documento h2 {
+  margin: 28px 0 8px;
+  font-size: 24px;
+}
+
+.documento p,
+.documento ul {
+  margin: 0 0 12px;
+}
+
+.documento ul {
+  padding-left: 22px;
+}
+
+.documento .borrador {
+  padding: 14px 16px;
+  border: 2px solid var(--tubo);
+  border-radius: 8px;
+}

@@ -1,0 +1,100 @@
+.tarjeta {
+  display: grid;
+  gap: 10px;
+  padding: 18px 0 10px;
+  border-bottom: 2px solid var(--linea);
+}
+
+.tarjeta:first-child {
+  padding-top: 0;
+}
+
+.persona {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.persona a,
+.persona strong {
+  flex: 1;
+  min-width: 0;
+  color: var(--crema);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.persona a:hover {
+  text-decoration: underline;
+}
+
+.fecha {
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.lugar.lugar {
+  font-size: 31px;
+}
+
+.lugar a {
+  color: var(--oro);
+  text-decoration: none;
+}
+
+.nota {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.nota .fecha {
+  margin-left: auto;
+}
+
+.foto {
+  width: 100%;
+  max-height: 480px;
+  border-radius: 10px;
+  background: var(--chapa);
+  object-fit: cover;
+}
+
+.texto {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  margin-left: -10px;
+}
+
+.acciones a {
+  min-height: 44px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--crema);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mas {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  margin-top: 16px;
+  border: 2px solid var(--cromo);
+  border-radius: 8px;
+  color: var(--crema);
+  font-weight: 700;
+  text-decoration: none;
+}

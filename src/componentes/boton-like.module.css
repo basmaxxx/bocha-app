@@ -1,0 +1,26 @@
+.like {
+  min-height: 44px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.like:disabled {
+  opacity: 1;
+}
+
+.like svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+.like[aria-pressed="true"] svg {
+  fill: #ff5a38;
+  stroke: #ff5a38;
+  filter: drop-shadow(0 0 4px rgb(255 59 31 / 0.7));
+}

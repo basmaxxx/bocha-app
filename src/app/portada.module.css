@@ -1,0 +1,59 @@
+.local {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  overflow: hidden;
+  background: linear-gradient(#b9565c, #3b1418 62%, var(--noche));
+}
+
+.vereda {
+  width: min(100%, 560px);
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+.cartel {
+  width: 100%;
+}
+
+.bajada {
+  max-width: 24ch;
+  font-family: var(--fuente-pintada), Georgia, serif;
+  font-size: clamp(24px, 6vw, 32px);
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.puerta {
+  width: min(100%, 380px);
+  display: grid;
+  gap: 14px;
+}
+
+.google {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f1f1f;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.nota {
+  color: #ecd3c4;
+  font-size: 14px;
+  text-wrap: pretty;
+}
+
+.nota a {
+  color: var(--crema);
+}

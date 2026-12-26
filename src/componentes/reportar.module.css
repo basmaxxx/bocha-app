@@ -1,0 +1,49 @@
+.reportar {
+  color: var(--suave);
+  font-size: 15px;
+}
+
+.reportar summary {
+  width: fit-content;
+  padding: 10px 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.reportar form {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--esmalte);
+  color: var(--crema);
+}
+
+.reportar fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.reportar legend {
+  padding: 0 0 4px;
+  font-weight: 700;
+}
+
+.reportar fieldset label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reportar input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--rojo);
+}
+
+.gracias {
+  color: var(--suave);
+  font-size: 15px;
+}

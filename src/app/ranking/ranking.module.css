@@ -1,0 +1,39 @@
+.filtro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.lista {
+  margin: 0 -16px;
+  padding: 0;
+  list-style: none;
+  counter-reset: puesto;
+}
+
+.lista li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  counter-increment: puesto;
+}
+
+.lista li::before {
+  content: counter(puesto);
+  color: var(--suave);
+  font: 26px/1 var(--fuente-neon), sans-serif;
+  text-align: right;
+}
+
+.nota {
+  color: var(--suave);
+}
+
+.nota summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.link {
+  color: var(--oro);
+}

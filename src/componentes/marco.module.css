@@ -1,0 +1,23 @@
+.pagina {
+  min-height: 100dvh;
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+}
+
+.contenido {
+  width: min(100%, 592px);
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+.contenido h1 {
+  color: var(--oro);
+  font-size: clamp(30px, 8vw, 40px);
+}
+
+.contenido h2 {
+  font-size: 27px;
+}

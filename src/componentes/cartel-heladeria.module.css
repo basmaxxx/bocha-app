@@ -1,0 +1,34 @@
+.calle {
+  overflow: hidden;
+  background: linear-gradient(#4c4348, #8a6f6c);
+}
+
+.cartel {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.local {
+  position: relative;
+  height: 46px;
+  background: repeating-linear-gradient(#2c463f 0 14px, #1c2d28 14px 16px);
+  border-top: 4px solid #ffe8be;
+  box-shadow: 0 0 18px rgb(255 176 112 / 0.7);
+}
+
+.nombre {
+  font-family: var(--fuente-cursiva), Georgia, serif;
+  font-weight: 700;
+}
+
+.barrio {
+  font-family: var(--fuente-pintada), Georgia, serif;
+  font-weight: 800;
+}
+
+.tubo {
+  font-family: var(--fuente-neon), sans-serif;
+}

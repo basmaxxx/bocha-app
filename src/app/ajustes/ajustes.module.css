@@ -1,0 +1,74 @@
+.seccion {
+  display: grid;
+  gap: 16px;
+}
+
+.seccion label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.seccion label > * {
+  font-weight: 400;
+}
+
+.seccion input:not([type="checkbox"], [type="file"]) {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 2px solid var(--cromo);
+  border-radius: 8px;
+  background: var(--esmalte);
+}
+
+.seccion :global(.error):empty {
+  display: none;
+}
+
+.seccion .casilla {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.casilla input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--rojo);
+}
+
+.bloqueada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--linea);
+}
+
+.borrar summary {
+  width: fit-content;
+  padding: 10px 0;
+  color: var(--suave);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.borrar form {
+  margin-top: 8px;
+  padding: 16px;
+  border: 2px solid var(--tubo);
+  border-radius: 8px;
+}
+
+.legales {
+  display: flex;
+  gap: 16px;
+}
+
+.legales a {
+  color: var(--suave);
+}

@@ -1,0 +1,50 @@
+.techo {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#b9565c, #3b1418);
+  border-bottom: 3px solid var(--cromo);
+}
+
+.cartel {
+  width: min(100%, 390px);
+  margin: 0 auto;
+}
+
+.pestanas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pestanas a {
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #6a3e39;
+  border-radius: 8px;
+  color: var(--suave);
+  font: 21px/1 var(--fuente-neon), sans-serif;
+  text-decoration: none;
+}
+
+.pestanas a[aria-current] {
+  border-color: var(--tubo);
+  background: #3a100e;
+  box-shadow: var(--brillo);
+  color: #ffe3c2;
+  text-shadow: 0 0 3px #ff7a4a, 0 0 12px var(--luz);
+}
+
+.vacio {
+  padding: 36px 24px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  background: var(--chapa);
+  border-block: 3px solid var(--cromo);
+  text-align: center;
+}
+
+.vacio h2 {
+  color: var(--oro);
+}

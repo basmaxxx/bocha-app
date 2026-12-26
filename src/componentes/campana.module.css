@@ -1,0 +1,26 @@
+.campana {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--esmalte);
+  color: var(--crema);
+}
+
+.numero {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--rojo);
+  color: #fff;
+  font: 700 13px/22px var(--fuente-texto), sans-serif;
+  text-align: center;
+}

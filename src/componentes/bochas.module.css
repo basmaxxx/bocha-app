@@ -1,0 +1,19 @@
+.bochas {
+  width: 120px;
+  height: 20px;
+  flex: none;
+  filter: drop-shadow(0 0 4px rgb(255 59 31 / 0.7));
+}
+
+.grandes {
+  width: 100%;
+  height: auto;
+}
+
+.apagadas {
+  fill: #4f2a27;
+}
+
+.encendidas {
+  fill: #ff5a38;
+}
