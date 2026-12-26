@@ -1,7 +1,7 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { GeoJSONSource, Map as Mapa } from "maplibre-gl";
+import type { GeoJSONSource, Map as Mapa, MapMouseEvent } from "maplibre-gl";
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { FilaHeladeria } from "@/componentes/fila-heladeria";
@@ -17,9 +17,23 @@ const aPuntos = (hs: Heladeria[]) => ({
   features: hs.map((h) => ({
     type: "Feature" as const,
     geometry: { type: "Point" as const, coordinates: [h.lng, h.lat] },
-    properties: { id: h.id, verificada: h.verificada },
+    properties: { id: h.id, nombre: h.nombre, verificada: h.verificada },
   })),
 });
+
+/** El punto más próximo al cursor o al dedo, sin pasarse del margen en píxeles. */
+function puntoCerca(m: Mapa, e: MapMouseEvent, margen: number): string | null {
+  if (!m.getLayer("puntos")) return null;
+  const { x, y } = e.point;
+  const cerca = m
+    .queryRenderedFeatures([[x - margen, y - margen], [x + margen, y + margen]], { layers: ["puntos"] })
+    .map((f) => {
+      const [lng, lat] = (f.geometry as unknown as { coordinates: [number, number] }).coordinates;
+      return { id: String(f.properties.id), d: metrosEntre({ lat, lng }, e.lngLat) };
+    })
+    .sort((a, b) => a.d - b.d)[0];
+  return cerca?.id ?? null;
+}
 
 type Vista = { sur: number; norte: number; oeste: number; este: number };
 
@@ -32,6 +46,7 @@ export function MapaYLista({ heladerias }: { heladerias: Heladeria[] }) {
   const [sinMapa, setSinMapa] = useState(false);
   const [vista, setVista] = useState<Vista | null>(null);
   const [elegida, setElegida] = useState<string | null>(null);
+  const [apuntada, setApuntada] = useState<string | null>(null);
   const [yo, setYo] = useState<Punto | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   const [texto, setTexto] = useState("");
@@ -94,21 +109,34 @@ export function MapaYLista({ heladerias }: { heladerias: Heladeria[] }) {
             id: "elegida", type: "circle", source: "heladerias", filter: ["==", ["get", "id"], ""],
             paint: { "circle-radius": radio(9, 15), "circle-color": "#ff4a2a", "circle-stroke-color": "#fff6e6", "circle-stroke-width": 3 },
           });
+          // Al final, para que el punto señalado quede por encima de sus vecinos.
+          m.addLayer({
+            id: "apuntada", type: "circle", source: "heladerias", filter: ["==", ["get", "id"], ""],
+            paint: { "circle-radius": radio(7, 13), "circle-color": "#a9c65c", "circle-stroke-color": "#fff6e6", "circle-stroke-width": 2 },
+          });
+          m.addLayer({
+            id: "nombre-apuntada", type: "symbol", source: "heladerias", filter: ["==", ["get", "id"], ""],
+            layout: {
+              "text-field": ["get", "nombre"], "text-font": ["Noto Sans Bold"], "text-size": 16, "text-max-width": 14,
+              "text-variable-anchor": ["bottom", "top", "left", "right"], "text-radial-offset": 1, "text-allow-overlap": true,
+            },
+            paint: { "text-color": "#fff6e6", "text-halo-color": "#140809", "text-halo-width": 3 },
+          });
           mirar();
           setListo(true);
         });
+        // Solo con mouse: en una pantalla táctil, el color quedaría pegado después de tocar.
+        if (matchMedia("(hover: hover)").matches) {
+          m.on("mousemove", (e) => {
+            const id = puntoCerca(m, e, 7);
+            setApuntada(id);
+            m.getCanvas().style.cursor = id ? "pointer" : "";
+          });
+          m.on("mouseout", () => setApuntada(null));
+        }
         // Los puntos son chicos para un dedo: se acepta un toque a 14 px a la redonda.
         m.on("click", (e) => {
-          if (!m.getLayer("puntos")) return;
-          const { x, y } = e.point;
-          const cerca = m
-            .queryRenderedFeatures([[x - 14, y - 14], [x + 14, y + 14]], { layers: ["puntos"] })
-            .map((f) => {
-              const [lng, lat] = (f.geometry as unknown as { coordinates: [number, number] }).coordinates;
-              return { id: String(f.properties.id), d: metrosEntre({ lat, lng }, e.lngLat) };
-            })
-            .sort((a, b) => a.d - b.d)[0];
-          setElegida(cerca?.id ?? null);
+          setElegida(puntoCerca(m, e, 14));
           lista.current?.scrollTo({ top: 0 });
         });
       })
@@ -134,6 +162,11 @@ export function MapaYLista({ heladerias }: { heladerias: Heladeria[] }) {
   useEffect(() => {
     if (listo) mapa.current!.setFilter("elegida", ["==", ["get", "id"], elegida ?? ""]);
   }, [listo, elegida]);
+
+  useEffect(() => {
+    if (!listo) return;
+    for (const capa of ["apuntada", "nombre-apuntada"]) mapa.current!.setFilter(capa, ["==", ["get", "id"], apuntada ?? ""]);
+  }, [listo, apuntada]);
 
   async function cercaMio() {
     setAviso(null);
@@ -179,7 +212,10 @@ export function MapaYLista({ heladerias }: { heladerias: Heladeria[] }) {
           {aviso ?? (enLista.length === 1 ? "1 heladería" : `${enLista.length} heladerías`) + (busqueda || !vista ? "" : " en esta zona")}
         </p>
         {enLista.slice(0, MAXIMO_EN_LISTA).map((h) => (
-          <FilaHeladeria key={h.id} h={h} metros={yo ? metrosEntre(yo, h) : undefined} elegida={h.id === elegida} />
+          // Al revés también: pasar por la lista señala el punto en el mapa.
+          <div key={h.id} onMouseEnter={() => setApuntada(h.id)} onMouseLeave={() => setApuntada(null)}>
+            <FilaHeladeria h={h} metros={yo ? metrosEntre(yo, h) : undefined} elegida={h.id === elegida} />
+          </div>
         ))}
         {resto > 0 && <p className={estilos.cuenta}>Hay {resto} más. Acercá el mapa o buscá por nombre.</p>}
         <p className={estilos.pie}>
